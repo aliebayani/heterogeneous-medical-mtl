@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated research publication and archived release."
+title: "Joint Learning Across Heterogeneous Medical Imaging Tasks"
+type: software
+authors:
+  - family-names: Bayani
+    given-names: Ali
+version: 1.0.0
+repository-code: "https://github.com/YOUR-USERNAME/heterogeneous-medical-mtl"
+keywords:
+  - medical imaging
+  - multi-task learning
+  - domain-specific batch normalization
+  - negative transfer
+  - deep learning
+  - reproducible research
