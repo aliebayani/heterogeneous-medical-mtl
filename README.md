@@ -1,2 +1,139 @@
-# heterogeneous-medical-mtl
-Task-specific normalization for parameter-efficient joint learning across heterogeneous medical imaging tasks.
+# Joint Learning Across Heterogeneous Medical Imaging Tasks
+
+Official research repository for the study of parameter-efficient heterogeneous multi-task medical image classification using domain-specific batch normalization (DSBN).
+
+## Overview
+
+This study investigates the trade-off between parameter efficiency and task-dependent transfer when jointly learning heterogeneous medical imaging classification tasks.
+
+Three learning configurations are evaluated:
+
+- Independent single-task learning (STL).
+- Conventional hard parameter sharing with shared batch normalization.
+- Hard parameter sharing with domain-specific batch normalization (DSBN).
+
+All configurations employ ResNet-18-based feature extraction and task-specific classification heads.
+
+The experimental design includes 64 training runs, all pairwise task combinations, three-task joint learning, controlled optimization budgets, repeated random seeds, class-specific evaluation, paired bootstrap confidence intervals, and exploratory gradient-alignment analysis.
+
+## Main Results
+
+| Configuration | Mean macro-F1 | Trainable parameters |
+|---|---:|---:|
+| Independent STL | 0.8014 ± 0.0224 | 33.53 M |
+| Shared BN | 0.7457 ± 0.0237 | 11.18 M |
+| DSBN | 0.8042 ± 0.0111 | 11.20 M |
+
+DSBN improves aggregate macro-F1 by 5.85 percentage points relative to conventional shared batch normalization while reducing the total trainable parameter count by approximately 66.6% relative to independent networks.
+
+The benefits remain task-dependent and do not establish universal superiority over independent training.
+
+## Datasets
+
+The experiments use three classification tasks from the Medical Imaging Meta-Dataset (MedIMeta):
+
+| Dataset | Imaging modality | Images | Classes |
+|---|---|---:|---:|
+| BUS | Breast ultrasound | 780 | 3 |
+| PNE | Pediatric chest radiography | 5,856 | 3 |
+| GLA | Retinal fundus photography | 1,345 | 2 |
+
+The original benchmark partitions are retained.
+
+Official dataset repository:
+https://doi.org/10.5281/zenodo.7884735
+
+Official dataset-loading implementation:
+https://github.com/StefanoWoerner/medimeta-pytorch
+
+Original benchmark publication:
+https://doi.org/10.1038/s41597-025-04866-4
+
+Medical images are not redistributed in this repository. Users should obtain the datasets from the original repository and comply with the applicable dataset licenses and usage conditions.
+
+## Repository Organization
+
+- `notebooks/`: Training and evaluation notebooks.
+- `scripts/`: Statistical analysis and figure-generation scripts.
+- `configs/`: Experimental registries and dataset metadata.
+- `environment/`: Software environment and analysis provenance.
+- `data/`: Dataset acquisition and preparation instructions.
+- `results/`: Experimental outputs, numerical summaries and retained predictions.
+- `figures/`: Publication figures.
+- `supplementary/`: Extended numerical results.
+- `docs/`: Detailed reproducibility instructions.
+
+## Experimental Protocol
+
+The principal experiments use the following random seeds:
+
+42, 123, 456, 789, and 2026.
+
+Pairwise task-composition comparisons use the common three-seed subset:
+
+42, 123, and 456.
+
+The experimental protocol includes matched-per-task and matched-encoder update comparisons. Model selection is performed exclusively using the validation partitions.
+
+Macro-F1 is the primary evaluation metric. Additional evaluations include balanced accuracy, accuracy, sensitivity, specificity, precision, class-specific F1, AUROC, and average precision.
+
+Paired bootstrap confidence intervals incorporate test-image sampling uncertainty and observed variability across repeated training seeds.
+
+## Installation and Reproduction
+
+Clone the repository:
+
+```bash
+git clone https://github.com/YOUR-USERNAME/heterogeneous-medical-mtl.git
+cd heterogeneous-medical-mtl
+```
+
+Consult `environment/` for the recorded software versions and `docs/REPRODUCIBILITY.md` for detailed environment preparation, dataset configuration and execution instructions.
+
+The original experiments were conducted using an NVIDIA Tesla T4 GPU within a Kaggle environment.
+
+### Reproducing Training
+
+1. Download the required MedIMeta datasets.
+2. Configure the dataset and output paths in the training notebook.
+3. Reconstruct the recorded software environment.
+4. Execute the notebook sequentially.
+5. Retain generated model checkpoints, training histories, predictions, and numerical summaries.
+
+### Reproducing the Reported Results
+
+The retained experimental outputs can be used to regenerate the reported numerical tables and publication figures without repeating the training experiments.
+
+Consult the analysis and figure-generation scripts for the required input paths and execution arguments.
+
+## Model Checkpoints
+
+The original validation-selected model checkpoints were generated and used during the experimental sessions but were not permanently archived.
+
+Consequently, pretrained task-specific checkpoint files are not included in this repository. Model weights can be regenerated by executing the corresponding training configurations.
+
+The retained experimental outputs and prediction files support verification of the reported numerical results.
+
+## Reproducibility
+
+The repository provides the experimental registries, predefined random seeds, recorded software environment, retained prediction outputs, run-completion records, statistical summaries and figure-generation code associated with the reported study.
+
+Exact numerical reproduction may depend on hardware, software versions and nondeterministic operations.
+
+## Citation
+
+If you use this repository or its associated experimental results in your research, please cite the corresponding manuscript and archived software release.
+
+Publication: [Manuscript DOI, when available]
+
+Software and reproducibility archive: [Zenodo DOI]
+
+## License
+
+The original source code is distributed under the license specified in the LICENSE file.
+
+Third-party datasets, libraries, pretrained weights and other external resources remain subject to their respective licenses and usage conditions.
+
+## Contact
+
+For questions concerning the experimental implementation and reproducibility, please open an issue in this repository.
