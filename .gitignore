@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Credentials and private configuration
+.env
+.env.*
+kaggle.json
+credentials.json
+secrets.json
+
+# Raw medical imaging datasets
+data/raw/
+data/bus/
+data/pneumonia/
+data/glaucoma/
+
+# Temporary model checkpoints
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# Temporary experiment directories
+tmp/
+temp/
+cache/
+wandb/
+
+# Operating system files
+.DS_Store
+Thumbs.db
