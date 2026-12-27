@@ -124,9 +124,9 @@ Exact numerical reproduction may depend on hardware, software versions and nonde
 
 If you use this repository or its associated experimental results in your research, please cite the corresponding manuscript and archived software release.
 
-Publication: [Manuscript DOI, when available]
+Publication:
 
-Software and reproducibility archive: [Zenodo DOI]
+Software and reproducibility archive:
 
 ## License
 
